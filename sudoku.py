@@ -38,16 +38,16 @@ def genererLaGrille():
     remplir_grille(sudoku)
     return sudoku
 
-def retirer_cases(grille, difficulte=40):
+def retirer_cases(grille, case_vide=40):
     cases_videes = 0
-    while cases_videes < difficulte:
+    while cases_videes < case_vide:
         row = random.randint(0, 8)
         col = random.randint(0, 8)
         if grille[row][col] != 0:
             grille[row][col] = 0
             cases_videes += 1
 
-def genererPuzzle(difficulte=40):
+def genererPuzzle(case_vide=40):
     puzzle=genererLaGrille()
-    retirer_cases(puzzle, difficulte=difficulte) # On retire 40 cases
+    retirer_cases(puzzle, case_vide=case_vide)
     return puzzle
